@@ -31,6 +31,10 @@ printf '\n[Broken](missing-prompt.md)\n' >>"$fixture_dir/README.md"
 expect_failure 'broken README link' 'links to a missing file: missing-prompt.md'
 cp "$repo_dir/README.md" "$fixture_dir/README.md"
 
+sed "s/^- Follow my scope and the project's own instructions\./- Follow my scope./" "$repo_dir/development/debug.md" >"$fixture_dir/development/debug.md"
+expect_failure 'a changed safety boundaries block' 'Safety boundaries block differs'
+cp "$repo_dir/development/debug.md" "$fixture_dir/development/debug.md"
+
 sed 's/^2\. /999. /' "$repo_dir/development/debug.md" >"$fixture_dir/development/debug.md"
 expect_failure 'invalid checklist numbering' 'list item 999'
 cp "$repo_dir/development/debug.md" "$fixture_dir/development/debug.md"
