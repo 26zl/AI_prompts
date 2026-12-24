@@ -5,6 +5,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 status=0
 
+safety_block() {
+  awk '/^## Safety boundaries$/ { on = 1; next } /^## / { on = 0 } on' "$1"
+}
+canonical_safety=$(safety_block audits/full-project-audit.md)
+
 fail() {
   printf 'error: %s\n' "$*" >&2
   status=1
@@ -15,6 +20,10 @@ while IFS= read -r file; do
   grep -q '^## Settings' "$file" || fail "$file: missing '## Settings'"
   grep -q '^## Working environment' "$file" || fail "$file: missing '## Working environment'"
   grep -q '^## Safety boundaries$' "$file" || fail "$file: missing '## Safety boundaries'"
+  # improve-prompt has its own block because it treats the prompt it rewrites as data.
+  if [ "$file" != "prompting/improve-prompt.md" ] && [ "$(safety_block "$file")" != "$canonical_safety" ]; then
+    fail "$file: the Safety boundaries block differs from the standard one"
+  fi
   grep -qE '^## ([0-9]+\. )?(Report|Output|Cover)' "$file" || fail "$file: missing a '## Report', '## Output' or '## Cover' section"
 
   # Numbered items must either restart at 1 or continue from the previous item.

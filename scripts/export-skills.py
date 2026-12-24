@@ -282,14 +282,21 @@ def export(target: Path) -> int:
     if names != set(SKILLS):
         print(f"error: prompt files and SKILLS table differ: {sorted(names ^ set(SKILLS))}", file=sys.stderr)
         return 1
+    sources = {path: path.read_text(encoding="utf-8") for path in prompts}
+    for old, _new in EXACT:
+        if not any(old in text for text in sources.values()):
+            print(f"error: no prompt contains the text to convert: {old[:60]}...", file=sys.stderr)
+            return 1
+    bodies = {path: convert(text).strip() for path, text in sources.items()}
+    for path, body in bodies.items():
+        if "TODO" in body or re.search(r"\{\{(Describe|Paste) ", body):
+            print(f"error: {path}: unconverted marker in exported body", file=sys.stderr)
+            return 1
     default_prompts: dict[str, str] = {}
     for path in prompts:
         name = skill_name(path)
         display, short, description = SKILLS[name]
-        body = convert(path.read_text(encoding="utf-8")).strip()
-        if "TODO" in body or re.search(r"\{\{(Describe|Paste) ", body):
-            print(f"error: {path}: unconverted marker in exported body", file=sys.stderr)
-            return 1
+        body = bodies[path]
         default_prompts[name] = default_prompt(name, short)
         skill = skills_dir / name
         (skill / "agents").mkdir(parents=True, exist_ok=True)

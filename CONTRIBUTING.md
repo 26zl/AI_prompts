@@ -21,13 +21,14 @@ bash scripts/test-validate.sh
 CI (`.github/workflows/validate.yml`) runs the same two commands on every pull request and on pushes to `main`. `validate.sh` checks, for every prompt file:
 
 - the first line is a level-1 title and the required sections exist;
+- the `## Safety boundaries` block is identical to the one in the full project audit (`prompting/improve-prompt.md` has its own);
 - numbered items either restart at 1 or continue from the previous item;
 - no trailing whitespace and no non-ASCII characters, except the star that marks quick-depth items and the Norwegian letters that appear in law names;
 - the README links to the file, and every relative link in the README resolves;
 - no secret-like strings in any Markdown file;
 - the accessibility audit maps all 55 WCAG 2.2 A/AA criteria, and the check counts quoted in the README match the security audit.
 
-`test-validate.sh` copies the repository into a temporary directory and confirms that the validator rejects a prompt without safety boundaries, a broken README link, bad numbering, a missing or duplicate WCAG criterion and a synthetic secret marker, without echoing the marker.
+`test-validate.sh` copies the repository into a temporary directory and confirms that the validator rejects a prompt without safety boundaries, a changed safety block, a broken README link, bad numbering, a missing or duplicate WCAG criterion and a synthetic secret marker, without echoing the marker.
 
 Neither script runs a model. Passing checks mean the structure is right, not that the prompt works; behaviour is checked with the [evaluation procedure](evals/README.md) and the cases in `evals/cases.md`.
 
