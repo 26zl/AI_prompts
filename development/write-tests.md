@@ -26,9 +26,10 @@ Add meaningful tests for the most important untested behavior in this project. T
 1. **Learn the existing test setup**: frameworks, folder structure, naming, fixtures, factories, mocking conventions and how tests are run. Inspect scripts, hooks and configured destinations before execution; run the safe, relevant existing suite to get a baseline, and identify pre-existing failures.
 2. **Find what matters most** (when the target is `auto`): business rules, money and payments, authentication and permissions, data transformations, parsing and validation, error handling, recently changed or bug-prone code, and anything without tests. Use coverage tools if they are already set up.
 3. **Plan the cases** for each unit or flow: the main path, edge cases (empty, null, boundaries, large inputs, Unicode, time zones), error paths and permission checks. Choose the unit, integration or end-to-end layer explicitly and document the commands, services, synthetic seed data and cleanup needed to reproduce it. A few high-value cases beat many redundant ones.
-4. **Write the tests**, following the project's conventions.
-5. **Prove that they can fail**: for important tests, use a temporary mutation in an isolated copy where practical, confirm that the test fails for the intended reason, then restore the exact pre-test file content even if the command fails or is interrupted. Preserve all existing user edits; never restore from Git or overwrite concurrent changes. If safe restoration cannot be guaranteed, describe the mutation instead. Without project access, explain which change to the code would make each test fail.
-6. **Run the relevant suite** and report passes, failures, skips and unrun layers separately. New tests should pass reliably except for visible regressions covered under "If a test reveals a bug"; do not hide a failure to obtain a green run.
+4. **Pick the kind of test that is hardest to satisfy with wrong code**, within the tools the project has: an end-to-end test for a flow users depend on, a property test for a rule that holds for every input (a round trip, a sum that must balance, an operation that is safe to repeat), and a comparison of old and new on the same inputs for a rewrite or a migration.
+5. **Write the tests**, following the project's conventions.
+6. **Prove that they can fail**: for important tests, use a temporary mutation in an isolated copy where practical, confirm that the test fails for the intended reason, then restore the exact pre-test file content even if the command fails or is interrupted. Preserve all existing user edits; never restore from Git or overwrite concurrent changes. If safe restoration cannot be guaranteed, describe the mutation instead. Without project access, explain which change to the code would make each test fail.
+7. **Run the relevant suite** and report passes, failures, skips and unrun layers separately. New tests should pass reliably except for visible regressions covered under "If a test reveals a bug"; do not hide a failure to obtain a green run.
 
 ## What makes a good test
 
@@ -48,6 +49,8 @@ Add meaningful tests for the most important untested behavior in this project. T
 Do not change the test to match the buggy behavior, and do not silently change production code. Keep the regression test visibly failing by default and report the bug, expected behavior, failing command and evidence separately from pre-existing failures. Do not claim the suite passed.
 
 Quarantine or expected-failure markers require my explicit approval and an existing repository convention. Record a linked issue, responsible owner and expiry; require an unexpected pass to fail or otherwise trigger removal of the marker. Never silently skip, quarantine or mark a new bug as expected.
+
+A test that sometimes fails is a problem to diagnose, not to retry: use `development/debug.md` to find the cause.
 
 Do not add new test frameworks or dependencies without my approval. Do not commit or push.
 

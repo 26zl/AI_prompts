@@ -25,7 +25,7 @@ This is read-only. Do not change files.
 
 ## How to work
 
-1. **Describe the system as it is.** Components, data stores, external services, users and roles, entry points, and the data flows between them. Draw the trust boundaries: between the internet and the application, between users with different privileges, between tenants, between the application and third parties, between CI and production, and between the model and its tools in AI features.
+1. **Describe the system as it is.** Start from an existing threat model if there is one, and note what has changed since it was written. Components, data stores, external services, users and roles, entry points, and the data flows between them. Draw the trust boundaries: between the internet and the application, between users with different privileges, between tenants, between the application and third parties, between CI and production, and between the model and its tools in AI features.
 2. **Classify the data.** Public, internal, confidential, personal, sensitive personal (health, financial, government IDs, children's data), secrets. Note where each class is stored, transmitted and processed.
 3. **Identify assets and attackers.** Assets: what an attacker wants (accounts, data, money, compute, reputation, availability). Attackers: anonymous internet users, authenticated users, malicious tenants, insiders, compromised dependencies or CI, automated bots, and in AI features, content authors who can plant instructions.
 4. **Enumerate threats per boundary and flow** using STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. Add abuse cases (misuse of legitimate features), supply chain threats, and operational threats (lost keys, no backups, no logs).
@@ -51,5 +51,6 @@ This is read-only. Do not change files.
 6. **Mitigation plan**: now, next, later.
 7. **Verification plan**: concrete tests for an audit or penetration test.
 8. **Assumptions and open questions**.
+9. **Short version for the repository**: about a page with the assets, attackers, trust boundaries, controls that must hold and accepted risks, so that later changes and reviews can be judged against it. Suggest a path such as `docs/THREAT_MODEL.md`, and leave out open vulnerabilities if the repository is public.
 
 Rate likelihood and impact as High, Medium or Low, and priority as Critical, High, Medium or Low, where Critical means an easy attack with severe impact that lacks a control today.

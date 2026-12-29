@@ -43,7 +43,7 @@ Audit this repository as a product in itself: whether someone who finds it can u
 
 6. **CONTRIBUTING** with setup, workflow, style, tests and how changes are reviewed; **CODE_OF_CONDUCT** for public projects with contributors.
 7. **SECURITY** policy with how to report vulnerabilities privately, response expectations and supported versions; private vulnerability reporting enabled on the platform where available.
-8. **Issue and pull request templates** that ask for what maintainers need; **CODEOWNERS** where reviews are routed.
+8. **Issue and pull request templates** that ask for what maintainers need, including how a change was tested, its risk and how to undo it; **CODEOWNERS** where reviews are routed.
 9. **Support and governance**: where to ask questions, who maintains the project, and the project's status (active, maintenance, archived) stated honestly.
 
 ### Metadata
@@ -62,7 +62,7 @@ Audit this repository as a product in itself: whether someone who finds it can u
 
 ### Protection and automation
 
-18. **Branch protection or rulesets** on the default branch: pull requests required, required status checks, no force pushes, linear history if desired, reviews for `team` and `public`.
+18. **Branch protection or rulesets** on the default branch: pull requests required, required status checks, no force pushes, linear history if desired, reviews for `team` and `public`. A person reviews changes to CI workflows, review rules, code ownership and agent instructions, since these decide what passes.
 19. **CI** runs lint, format check, type check, tests and build on every pull request and on the default branch, with a status visible in the README; pipeline steps pinned and permissions minimal.
 20. **Dependency updates** automated (Dependabot, Renovate or equivalent) with sensible grouping and schedule, and security alerts enabled.
 21. **Secret scanning and push protection** enabled on the platform where available; a pre-commit hook or CI check for secrets and large files.
@@ -83,7 +83,7 @@ Audit this repository as a product in itself: whether someone who finds it can u
 
 ### Agent and tooling instructions
 
-30. **Instructions for AI coding agents** (for example `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) exist if the project uses agents, give exact commands and boundaries, and do not contradict CONTRIBUTING.
+30. **Instructions for AI coding agents** (for example `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`) exist if the project uses agents, give exact commands, a way to check a change and boundaries, and do not contradict CONTRIBUTING. Outdated rules and descriptions of what the code already shows are removed.
 
 ## Changes (`fix` mode only)
 

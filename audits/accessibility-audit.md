@@ -182,7 +182,7 @@ Propose, but do not apply, larger redesigns, changes to brand colors, replacemen
    - Fix
    - Status: Verified, Likely or Needs manual testing
    - Fixed: yes or no
-3. **Checklist and criterion results**: every checklist item and all 55 A/AA criteria with Pass, Fail, Partial, Not applicable or Not verified, evidence, pages/flows tested and any missing manual check. Justify Not applicable. Every Fail or Partial must appear in at least one finding. Report each conformance requirement separately.
+3. **Checklist and criterion results**: every checklist item and all 55 A/AA criteria with Pass, Fail, Partial, Not applicable or Not verified, evidence, pages/flows tested and any missing manual check. Use Not applicable only for content you have seen that the product does not have; content that is merely missing from a snippet or screenshot is Not verified. Every Fail or Partial must appear in at least one finding. Report each conformance requirement separately.
 4. **Changes made** (`fix` mode) and the checks run afterwards.
 5. **Manual test plan**: concrete steps to test the key flows with a keyboard only and with a screen reader (for example VoiceOver on macOS and iOS, NVDA on Windows and TalkBack on Android).
 

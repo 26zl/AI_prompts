@@ -19,14 +19,14 @@ Review this product's user experience: whether people can understand it, get the
 
 ## Working environment
 
-- **With access to the project** (a coding agent such as Claude Code, Codex, Cursor, Gemini CLI or GitHub Copilot): read the UI code, templates, copy, error messages, email templates and CLI help text; run the product and walk through the flows if you can; take screenshots if a browser tool is available.
+- **With access to the project** (a coding agent such as Claude Code, Codex, Cursor, Gemini CLI or GitHub Copilot): read the UI code, templates, copy, error messages, email templates and CLI help text, and design files or documented design principles if there are any; run the product and walk through the flows if you can; take screenshots if a browser tool is available.
 - **Without access** (a plain chat): ask me for screenshots or recordings of the main flows, the copy and error messages, CLI help output, and a description of the users and their goals. Mark what you could not see as "Not verified".
 
 ## How to work
 
 1. **Identify the users and their top tasks**: who they are, how often they use the product, what they are trying to do, and what "done" looks like for them.
 2. **Walk the critical flows** as a new user and as a returning user: first run and onboarding, the main task, settings and account management, error and recovery paths, and leaving (export, cancel, delete).
-3. **Judge each screen or step** against the heuristics below and the checklist; note where you got confused, blocked or surprised.
+3. **Judge each screen or step** against the heuristics below and the checklist; note where you got confused, blocked or surprised. Look at the rendered screens at full size, one by one, for content that is cramped, cut off, overlapping or missing, and list where the product differs from its designs.
 4. **Give every checklist item** Pass, Fail, Partial, Not applicable or Not verified, with evidence (screen, component or file).
 
 ### Heuristics

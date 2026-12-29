@@ -1,6 +1,6 @@
 # Production Readiness Review
 
-Do a thorough production readiness review of this project and fix what can be fixed safely. The goal is a trustworthy answer to one question: is this project ready for production, and if not, exactly what is missing?
+Review this project for production readiness and fix what can be fixed safely. The goal is a trustworthy answer to one question: is this project ready for production, and if not, exactly what is missing?
 
 ## Settings
 

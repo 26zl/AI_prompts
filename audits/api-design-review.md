@@ -112,6 +112,7 @@ Apply only changes demonstrated to preserve supported consumer contracts: docume
    - Impact on consumers
    - Location: endpoint, type or file
    - Recommendation, and whether it is breaking
+   - Test that shows the problem today and passes after the change
    - Migration path for breaking changes
    - Status: Verified, Likely or Needs manual check
    - Fixed: yes or no

@@ -43,9 +43,9 @@ Write the commit message, or the pull request title and description, for the cha
 - Description, following the repository's template if there is one, otherwise:
   - **Summary**: what and why, in two to four sentences, with links to the issue or context.
   - **Changes**: the notable changes as short bullets, grouped if the diff is large.
-  - **How to test**: the exact steps or commands a reviewer can run, and what they should see.
-  - **Risk and rollout**: breaking changes, migrations, configuration changes, feature flags, rollback notes, performance or security impact; say "None" when there is none.
-  - **Screenshots or recordings** for visual changes (placeholders for me to fill if you cannot produce them).
+  - **How to test**: the exact steps or commands a reviewer can run, and what they should see. Say separately what has actually been run, and the result.
+  - **Risk and rollout**: breaking changes, migrations, configuration changes, feature flags, performance or security impact, what could go wrong, and how to undo the change after it is merged; say "None" when there is no particular risk.
+  - **Screenshots or recordings** for visual changes (placeholders for me to fill if you cannot produce them), and a small diagram when the change moves responsibilities or data between parts.
   - **Notes for reviewers**: where to look first, decisions you want checked, known gaps and follow-ups.
 - Keep it honest: mention what is not tested and what is still open.
 

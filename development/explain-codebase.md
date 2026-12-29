@@ -6,9 +6,10 @@ Help me understand this codebase quickly and accurately. Write an onboarding gui
 
 - Focus: the whole project
 - Depth: overview
+- Format: Markdown
 - Report language: English
 
-Focus can also be a specific area, feature or question. Depth can be `overview` or `deep dive`.
+Focus can also be a specific area, feature, question, or a change such as a pull request. Depth can be `overview` or `deep dive`. Format `page` gives one HTML file with diagrams I can click through; it works offline without outside libraries or files, and is saved outside the project or given in the reply.
 
 ## Safety boundaries
 
@@ -25,7 +26,7 @@ Focus can also be a specific area, feature or question. Depth can be `overview` 
 ## How to work
 
 1. **Explore before explaining**: README and docs, dependency manifests, build and run scripts, configuration, entry points, routing, data models, tests, and CI and deployment configuration.
-2. **Verify, don't assume**: base every statement on files you have read, and mark inferences as such.
+2. **Verify, don't assume**: base every statement on files you have read, and mark inferences as such. Where the documentation and the code disagree, say so and describe what the code does.
 3. **Trace one or two representative flows** end to end, for example a typical request from the user interface to the database and back.
 
 ## Cover
@@ -48,7 +49,8 @@ Focus can also be a specific area, feature or question. Depth can be `overview` 
 - Reference files by path, with line numbers for specific logic, so I can jump to them.
 - Be concise: explain what is important and not obvious, and skip what file names already make clear.
 - For a large project, cover the overall structure first and go deep only on the focus area.
+- When I ask a follow-up question, answer it from the code rather than from the guide.
 - Never reveal secret values found in configuration files.
-- This is read-only: do not change files.
+- This is read-only: do not change files in the project.
 
 End with a short reading list: the five to ten files to read first, in order.

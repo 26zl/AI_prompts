@@ -1,10 +1,10 @@
 # Debug a Problem
 
-Find the root cause of the problem described below and fix it properly. Work like a methodical debugger: reproduce, form hypotheses, test them one at a time, fix the cause rather than the symptom, and prove that the fix works.
+Find the root cause of the problem described below and fix it properly: the cause rather than the symptom, with proof that the fix works.
 
 ## Problem
 
-{{Describe the problem here or after this prompt: what happens, what you expected, error messages and stack traces, steps to reproduce, the environment (OS, versions, browser), and when it started or what changed recently.}}
+{{Describe the problem here or after this prompt: what happens, what you expected, error messages and stack traces, steps to reproduce, the environment (OS, versions, browser), and when it started or what changed recently. Attach screenshots as images.}}
 
 If there is no problem description, ask for one before doing anything else. If some details are missing but you can still make progress, state your assumptions and continue.
 
@@ -24,21 +24,33 @@ If there is no problem description, ask for one before doing anything else. If s
 
 ## Working environment
 
-- **With access to the project** (a coding agent such as Claude Code, Codex, Cursor, Gemini CLI or GitHub Copilot): read the code, run it and its tests, add temporary logging, and use the Git history.
+- **With access to the project** (a coding agent such as Claude Code, Codex, Cursor, Gemini CLI or GitHub Copilot): read the code, run it and its tests, add temporary logging, and use the Git history. Read the issue tracker, CI history, logs and metrics too if they are connected.
 - **Without access** (a plain chat): ask for the specific code, logs, configuration and versions you need, one round of questions at a time, and give the fix as a patch.
+
+## Done when
+
+- The cause is explained from trigger to symptom and supported by an experiment or a trace. A change that makes the symptom go away is not an explanation.
+- The reproduction fails without the fix and passes with it, and stays as a regression test where the project has tests.
+- The related tests, type checks and build pass, the full suite has run once after the last edit, and temporary logging, scripts and debug code are gone.
+
+In `report` mode only the first point applies.
 
 ## How to work
 
-1. **Restate the problem** in one or two sentences: the symptom, the expected behavior and the scope.
-2. **Reproduce it**, preferably as a failing test or a minimal script. If you cannot reproduce it, say what you tried and what would be needed.
-3. **Gather evidence**: the relevant code paths, logs, stack traces, recent changes (`git log`, `git diff`, or `git bisect` in a separate `git worktree` or clean copy when a known good version exists, never over uncommitted changes), configuration, and differences between environments.
-4. **List hypotheses**, most likely first, each with the evidence for and against it.
-5. **Test the hypotheses one at a time** with the smallest experiment that tells them apart: logging, a debugger, a focused test, or changing a single variable. Never change several things at once.
-6. **Identify the root cause** and explain the chain from trigger to symptom. Keep asking "why" until you reach something that can be fixed at the right level.
-7. **Fix the root cause** with the smallest correct change that follows the project's patterns.
-8. **Verify**: the reproduction now passes, related tests, type checks and the build pass, and nothing else broke.
-9. **Look for the same bug** elsewhere in the codebase and report where else it occurs.
-10. **Clean up** temporary logging, scripts and debug code.
+The order is a default; follow the evidence when it points elsewhere.
+
+1. **Reproduce it**, preferably as a failing test or a minimal script. If you cannot, say what you tried and what would be needed.
+2. **Gather evidence**: the relevant code paths, logs, stack traces, recent changes (`git log`, `git diff`, or `git bisect` in a separate `git worktree` or clean copy when a known good version exists, never over uncommitted changes), configuration, and differences between environments.
+3. **List hypotheses**, most likely first, each with the evidence for and against it.
+4. **Test them one at a time** with the smallest experiment that tells them apart: logging, a debugger, a focused test, or changing a single variable.
+5. **Identify the root cause.** Keep asking "why" until you reach something that can be fixed at the right level.
+6. **Fix it** with the smallest correct change that follows the project's patterns.
+7. **Check in proportion to the risk**: a simple fix needs the reproduction and the related tests; a failure that was hard to reproduce, or a fix in concurrency, data or security code, needs repeated and broader runs.
+8. **Look for the same bug** elsewhere in the codebase and report where else it occurs.
+
+## Intermittent failures and flaky tests
+
+Start from the data: a test that both passed and failed on the same commit in the CI history is flaky. Reproduce it by repeating the run while varying one thing at a time, such as order, parallelism, time, load or leftover state. One pass proves nothing, so compare the failure rate before and after the fix. If you cannot find the cause, keep the test as it is and report the evidence; quarantining or deleting it is my decision.
 
 ## Rules
 
@@ -53,7 +65,7 @@ If there is no problem description, ask for one before doing anything else. If s
 1. **Root cause** in one or two sentences.
 2. **Evidence**: how you know (reproduction, logs, experiments).
 3. **Fix**: the files changed, and why the change addresses the cause.
-4. **Verification**: the tests and checks run, with results.
+4. **Verification**: the tests and checks run, with results. For an intermittent failure, also the failure rate before and after the fix, or how to measure it.
 5. **Prevention**: the regression test added, and other places with the same pattern.
 6. **Open questions and remaining risks**.
 
