@@ -48,6 +48,7 @@ Model-agnostic prompts for building, reviewing and shipping software with AI. De
 | [Write tests](development/write-tests.md) | Add tests that catch real bugs |
 | [Simplify and refactor](development/refactor.md) | Make code simpler without changing behavior |
 | [Review code](development/review-code.md) | Review a diff, branch or pull request |
+| [Finish a pull request](development/finish-pull-request.md) | Fix failing checks, answer review comments and resolve conflicts, so that a person can decide to merge |
 | [Explain this codebase](development/explain-codebase.md) | Get an onboarding guide to an unfamiliar project |
 | [Write documentation](development/write-docs.md) | Make the README and docs accurate and useful |
 | [Upgrade dependencies](development/upgrade-dependencies.md) | Upgrade packages and runtimes safely, security fixes first |

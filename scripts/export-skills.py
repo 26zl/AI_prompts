@@ -127,6 +127,11 @@ SKILLS: dict[str, tuple[str, str, str]] = {
         "Review a diff, branch or pull request",
         "Review a diff, branch or pull request for correctness, security, data compatibility, tests and maintainability, with a verdict and confirmed findings. Use when the user asks for a code review, a review of a pull request or another look after fixes.",
     ),
+    "finish-pull-request": (
+        "Finish a Pull Request",
+        "Get an open pull request ready for a merge decision",
+        "Bring an open pull request to the point where a person can decide to merge it: fix failing checks at the cause, check and answer review comments, and resolve conflicts, without weakening tests, approving or merging. Use when the user asks to fix CI on a pull request, address review comments, resolve merge conflicts or get a pull request ready.",
+    ),
     "explain-codebase": (
         "Explain This Codebase",
         "Get an onboarding guide to an unfamiliar project",
