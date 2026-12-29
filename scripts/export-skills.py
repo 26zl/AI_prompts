@@ -55,7 +55,7 @@ SKILLS: dict[str, tuple[str, str, str]] = {
     "performance-audit": (
         "Performance Audit",
         "Find and fix the bottlenecks that matter, with measurements",
-        "Find and fix the performance problems that matter, backed by measurements: queries, caching, bundles, Core Web Vitals, scaling limits and cost. Use when the user reports slowness, asks for optimization or a performance review, or wants to know what breaks under load.",
+        "Find and fix the performance problems that matter, backed by measurements: queries, caching, bundles, Core Web Vitals, CI time, scaling limits and cost, and keep only changes with a clear gain. Use when the user reports slowness, asks for optimization or a performance review, gives a number to reach, or wants to know what breaks under load.",
     ),
     "operations-audit": (
         "Operations and Reliability Audit",
@@ -105,12 +105,12 @@ SKILLS: dict[str, tuple[str, str, str]] = {
     "implement-feature": (
         "Implement a Feature",
         "Plan, build, test and verify a feature",
-        "Implement a feature with a plan, small verified changes that follow the project's conventions, tests and documentation. Use when the user asks to build, add or implement functionality.",
+        "Implement a feature against its acceptance criteria, following the project's conventions, and show that it works by running it, with tests and documentation. Use when the user asks to build, add or implement functionality, or changes the requirements of a feature in progress.",
     ),
     "debug": (
         "Debug a Problem",
         "Find the root cause and fix it properly",
-        "Find the root cause of a bug by reproducing it, testing hypotheses one at a time, fixing the cause and adding a regression test. Use when the user reports a bug, an error, a crash or unexpected behavior.",
+        "Find the root cause of a bug by reproducing it, testing hypotheses one at a time, fixing the cause and adding a regression test. Use when the user reports a bug, an error, a crash, a flaky test or unexpected behavior.",
     ),
     "write-tests": (
         "Write Tests",
@@ -120,17 +120,22 @@ SKILLS: dict[str, tuple[str, str, str]] = {
     "refactor": (
         "Simplify and Refactor",
         "Make code simpler without changing behavior",
-        "Simplify code without changing behavior: remove duplication, dead code and needless abstraction in small steps verified by tests. Use when the user asks to refactor, simplify, clean up or reduce complexity.",
+        "Simplify code without changing behavior: remove duplication, dead code and needless abstraction in small steps verified by tests. Use when the user asks to refactor, simplify, clean up, remove dead code or reduce complexity.",
     ),
     "review-code": (
         "Review Code",
         "Review a diff, branch or pull request",
-        "Review a diff, branch or pull request for correctness, security, data compatibility, tests and maintainability, with a verdict and concrete findings. Use when the user asks for a code review or a review of a pull request.",
+        "Review a diff, branch or pull request for correctness, security, data compatibility, tests and maintainability, with a verdict and confirmed findings. Use when the user asks for a code review, a review of a pull request or another look after fixes.",
+    ),
+    "finish-pull-request": (
+        "Finish a Pull Request",
+        "Get an open pull request ready for a merge decision",
+        "Bring an open pull request to the point where a person can decide to merge it: fix failing checks at the cause, check and answer review comments, and resolve conflicts, without weakening tests, approving or merging. Use when the user asks to fix CI on a pull request, address review comments, resolve merge conflicts or get a pull request ready.",
     ),
     "explain-codebase": (
         "Explain This Codebase",
         "Get an onboarding guide to an unfamiliar project",
-        "Explain an unfamiliar codebase: purpose, stack, how to run it, architecture, key flows, data model, conventions, where to make changes and gotchas. Use when the user asks how a project works, wants onboarding or an overview.",
+        "Explain an unfamiliar codebase: purpose, stack, how to run it, architecture, key flows, data model, conventions, where to make changes and gotchas, as Markdown or as an offline page with diagrams. Use when the user asks how a project or a change works, wants onboarding or an overview.",
     ),
     "write-docs": (
         "Write Documentation",
@@ -165,7 +170,7 @@ SKILLS: dict[str, tuple[str, str, str]] = {
     "write-agent-instructions": (
         "Write Agent Instructions",
         "Write an accurate AGENTS.md or CLAUDE.md for a repository",
-        "Write an accurate AGENTS.md or CLAUDE.md with verified commands, structure, conventions, boundaries and pitfalls, plus thin pointer files for other agents. Use when the user asks for an AGENTS.md, CLAUDE.md, Copilot instructions or Cursor rules.",
+        "Write or clean up an AGENTS.md or CLAUDE.md: verified commands, how to check a change, boundaries and what the code does not show, without outdated or redundant rules, plus thin pointer files for other agents. Use when the user asks for an AGENTS.md, CLAUDE.md, Copilot instructions or Cursor rules, or wants an existing one checked or shortened.",
     ),
 }
 
@@ -199,6 +204,8 @@ NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SOURCE = "https://github.com/26zl/AI_prompts"
 LOCK = "ai-prompts.lock"
 MANIFEST = Path(".codex-plugin") / "plugin.json"
+README_START = "<!-- ai-prompts:start -->"
+README_END = "<!-- ai-prompts:end -->"
 
 
 def skill_name(path: Path) -> str:
@@ -271,6 +278,18 @@ def sync_default_prompts(manifest_path: Path, prompts: dict[str, str], removed: 
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def sync_readme(readme: Path) -> None:
+    text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
+    before, start, rest = text.partition(README_START)
+    _old, end, after = rest.partition(README_END)
+    if not start or not end:
+        print(f"note: {readme} has no {README_START} section, so its list of skills was not updated")
+        return
+    rows = "".join(f"| `{name}` | {short} |\n" for name, (_display, short, _description) in SKILLS.items())
+    table = f"| Skill | What it does |\n| --- | --- |\n{rows}"
+    readme.write_text(f"{before}{start}\n\n{table}\n{end}{after}", encoding="utf-8")
+
+
 def export(target: Path) -> int:
     skills_dir = target / "skills"
     manifest_path = target / MANIFEST
@@ -318,6 +337,7 @@ def export(target: Path) -> int:
             shutil.rmtree(skills_dir / name)
             print(f"removed {name}, which no longer has a prompt")
     sync_default_prompts(manifest_path, default_prompts, removed)
+    sync_readme(target / "README.md")
     lock.write_text(
         "# Written by scripts/export-skills.py in AI_prompts; rerun the export instead of editing.\n"
         f"source {SOURCE}\n"

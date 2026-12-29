@@ -26,6 +26,20 @@ while IFS= read -r file; do
   fi
   grep -qE '^## ([0-9]+\. )?(Report|Output|Cover)' "$file" || fail "$file: missing a '## Report', '## Output' or '## Cover' section"
 
+  # Models over-apply shouted rules, and effort belongs in the tool's own setting.
+  # The prompting prompts quote such phrases as examples of what to remove.
+  case "$file" in
+  prompting/*) ;;
+  *)
+    if grep -qwE 'IMPORTANT|CRITICAL|WARNING|MUST|NEVER|ALWAYS|DO NOT' "$file"; then
+      fail "$file: capitals used for emphasis; state the rule and its reason instead"
+    fi
+    if grep -qiE 'think (hard|deeply|step by step)|be (very )?(thorough|exhaustive)' "$file"; then
+      fail "$file: effort phrase; name what to check instead"
+    fi
+    ;;
+  esac
+
   # Numbered items must either restart at 1 or continue from the previous item.
   awk -v file="$file" '
     /^[0-9]+\. / {
