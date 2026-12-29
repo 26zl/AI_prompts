@@ -204,6 +204,8 @@ NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SOURCE = "https://github.com/26zl/AI_prompts"
 LOCK = "ai-prompts.lock"
 MANIFEST = Path(".codex-plugin") / "plugin.json"
+README_START = "<!-- ai-prompts:start -->"
+README_END = "<!-- ai-prompts:end -->"
 
 
 def skill_name(path: Path) -> str:
@@ -276,6 +278,18 @@ def sync_default_prompts(manifest_path: Path, prompts: dict[str, str], removed: 
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def sync_readme(readme: Path) -> None:
+    text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
+    before, start, rest = text.partition(README_START)
+    _old, end, after = rest.partition(README_END)
+    if not start or not end:
+        print(f"note: {readme} has no {README_START} section, so its list of skills was not updated")
+        return
+    rows = "".join(f"| `{name}` | {short} |\n" for name, (_display, short, _description) in SKILLS.items())
+    table = f"| Skill | What it does |\n| --- | --- |\n{rows}"
+    readme.write_text(f"{before}{start}\n\n{table}\n{end}{after}", encoding="utf-8")
+
+
 def export(target: Path) -> int:
     skills_dir = target / "skills"
     manifest_path = target / MANIFEST
@@ -323,6 +337,7 @@ def export(target: Path) -> int:
             shutil.rmtree(skills_dir / name)
             print(f"removed {name}, which no longer has a prompt")
     sync_default_prompts(manifest_path, default_prompts, removed)
+    sync_readme(target / "README.md")
     lock.write_text(
         "# Written by scripts/export-skills.py in AI_prompts; rerun the export instead of editing.\n"
         f"source {SOURCE}\n"
